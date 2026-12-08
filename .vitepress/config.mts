@@ -1,9 +1,12 @@
 import { defineConfig } from 'vitepress'
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 // A page's description is its first paragraph, cut at a sentence end within 160 characters,
 // so each page gets its own search snippet without front matter on every file.
+// Page descriptions by link, collected while pages build, for llms.txt.
+const pages = new Map<string, { title: string, description: string }>()
+
 function firstParagraph(md: string): string {
   const body = md.replace(/^---[\s\S]*?---\n/, '')
   let fence = false
@@ -43,10 +46,43 @@ export default defineConfig({
   sitemap: { hostname: 'https://docs.contona.com' },
 
   transformPageData(pageData, { siteConfig }) {
-    if (pageData.frontmatter.description) return
-    const md = readFileSync(resolve(siteConfig.srcDir, pageData.relativePath), 'utf8')
-    const text = clip(firstParagraph(md))
-    if (text) pageData.description = text
+    if (!pageData.frontmatter.description) {
+      const md = readFileSync(resolve(siteConfig.srcDir, pageData.relativePath), 'utf8')
+      const text = clip(firstParagraph(md))
+      if (text) pageData.description = text
+    }
+    const link = '/' + pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    pages.set(link, {
+      title: pageData.title,
+      description: pageData.frontmatter.description || pageData.description || ''
+    })
+  },
+
+  // llms.txt lists every page in sidebar order, with its description, for AI tools.
+  buildEnd(siteConfig) {
+    const site = 'https://docs.contona.com'
+    const theme = siteConfig.site.themeConfig
+    const out = [
+      '# Contona Docs',
+      '',
+      '> Documentation for the Joomla extensions sold at https://contona.com: installation, settings, how-to guides and the developer API. Each page below is a plain HTML page.',
+      ''
+    ]
+    for (const ext of theme.extensions) {
+      out.push(`## ${ext.text}`, '')
+      const walk = (items: any[]) => {
+        for (const item of items) {
+          if (item.link) {
+            const p = pages.get(item.link)
+            out.push(`- [${p?.title || item.text}](${site}${item.link})${p?.description ? ': ' + p.description : ''}`)
+          }
+          if (item.items) walk(item.items)
+        }
+      }
+      walk(theme.sidebar[ext.link] || [])
+      out.push('')
+    }
+    writeFileSync(resolve(siteConfig.outDir, 'llms.txt'), out.join('\n'))
   },
 
   head: [
