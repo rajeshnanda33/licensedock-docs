@@ -1,3 +1,7 @@
+---
+description: "Create LicenseDock discount codes for launches, promotions and retention offers: percentage or fixed amount, products, limits, dates and minimum order."
+---
+
 # Coupons
 
 Discount codes for launches, promotions and retention offers.

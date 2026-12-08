@@ -1,3 +1,7 @@
+---
+description: "DC Leads settings: the license key for updates, email, spam protection, the default country and whether data is kept when you uninstall."
+---
+
 # General Settings
 
 **Components → DC Leads → Settings** has four tabs:

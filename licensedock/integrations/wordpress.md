@@ -1,3 +1,7 @@
+---
+description: "Connect a WordPress plugin you sell to LicenseDock: updates in the WordPress dashboard, license activation from your settings page, and activation limits."
+---
+
 # WordPress Plugins
 
 `LicenseDockWordPress` connects a WordPress plugin you sell to your store. Once it's in your plugin:

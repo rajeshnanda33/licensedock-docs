@@ -1,3 +1,7 @@
+---
+description: "How LicenseDock subscriptions renew, automatically through the gateway or by the customer in the portal, and the reminder emails sent before expiry."
+---
+
 # Renewals & Reminders
 
 There are two ways a subscription renews:

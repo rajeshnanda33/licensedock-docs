@@ -1,3 +1,7 @@
+---
+description: "Group LicenseDock products into categories with tags, for the products listing filter and for tag pages with their own description and image."
+---
+
 # Tags
 
 Tags group products into categories for the products listing and for tag pages.

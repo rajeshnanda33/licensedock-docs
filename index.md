@@ -1,5 +1,8 @@
 ---
 layout: home
+title: Contona Docs - guides for Contona Joomla extensions
+titleTemplate: false
+description: Documentation for Contona's Joomla extensions - LicenseDock, DC Theme, DC Leads and Anything Slider. Installation, settings, guides and the developer API.
 
 hero:
   name: Contona Docs

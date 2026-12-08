@@ -1,3 +1,7 @@
+---
+description: "Anything Slider settings: auto slide, delay, pause on hover, looping, random order, transitions and slide layout, with the default value of each."
+---
+
 # Configuration
 
 Open the module settings at **Content > Site Modules > Anything Slider**.

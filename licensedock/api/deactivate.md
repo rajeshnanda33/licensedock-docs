@@ -1,3 +1,7 @@
+---
+description: "LicenseDock API: remove a license activation and free its slot. The request, its parameters, an example and the responses and error codes."
+---
+
 # Deactivate License
 
 Remove an activation and free its slot.

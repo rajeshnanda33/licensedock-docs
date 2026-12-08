@@ -1,10 +1,53 @@
 import { defineConfig } from 'vitepress'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+// A page's description is its first paragraph, cut at a sentence end within 160 characters,
+// so each page gets its own search snippet without front matter on every file.
+function firstParagraph(md: string): string {
+  const body = md.replace(/^---[\s\S]*?---\n/, '')
+  let fence = false
+  let text = ''
+  for (const block of body.split(/\n\s*\n/)) {
+    const line = block.trim()
+    if (line.startsWith('```')) { fence = !fence; continue }
+    if (fence || !line || /^(#|\||:::|<|>|[-*+] |\d+\. |!\[)/.test(line)) {
+      if (text && line.startsWith('#')) break
+      continue
+    }
+    if (line.endsWith(':')) continue
+    text += (text ? ' ' : '') + line
+      .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/[*_`]/g, '')
+      .replace(/\s+/g, ' ')
+    if (text.length >= 100) break
+  }
+  return text
+}
+
+function clip(text: string, max = 160): string {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max)
+  const end = cut.lastIndexOf('. ')
+  if (end > 80) return cut.slice(0, end + 1)
+  const words = cut.slice(0, max - 3)
+  return words.slice(0, words.lastIndexOf(' ')).replace(/[,;:]$/, '') + '...'
+}
 
 export default defineConfig({
   title: 'Contona Docs',
   description: 'Documentation for Joomla extensions by Contona',
 
   srcExclude: ['CLAUDE.md', 'README.md'],
+
+  sitemap: { hostname: 'https://docs.contona.com' },
+
+  transformPageData(pageData, { siteConfig }) {
+    if (pageData.frontmatter.description) return
+    const md = readFileSync(resolve(siteConfig.srcDir, pageData.relativePath), 'utf8')
+    const text = clip(firstParagraph(md))
+    if (text) pageData.description = text
+  },
 
   head: [
     ['link', { rel: 'icon', href: '/favicon.ico' }]

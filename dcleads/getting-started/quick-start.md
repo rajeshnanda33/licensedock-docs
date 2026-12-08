@@ -1,3 +1,7 @@
+---
+description: "From a fresh DC Leads install to your first test lead: check the three starter forms, set who gets lead emails, place a form and send a test."
+---
+
 # Quick Start
 
 This walks you from a fresh install to your first test lead.

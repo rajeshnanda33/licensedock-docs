@@ -1,3 +1,7 @@
+---
+description: "Install the Anything Slider module in Joomla, publish it to a position and assign it to pages. Requirements and the steps in the Joomla installer."
+---
+
 # Installation
 
 ## Requirements

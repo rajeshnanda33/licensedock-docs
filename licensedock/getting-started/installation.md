@@ -1,3 +1,7 @@
+---
+description: "Install LicenseDock on Joomla: PHP and database requirements, optional PHP extensions, installing the package and what to set up first."
+---
+
 # Installation
 
 ## Requirements
